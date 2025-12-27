@@ -1,0 +1,305 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Impossible Choice</title>
+    <style>
+        :root {
+            --primary: #6366f1;
+            --danger: #ef4444;
+            --bg: #0f172a;
+            --card-bg: #1e293b;
+            --text: #f8fafc;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            background: var(--card-bg);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 1;
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        p {
+            color: #94a3b8;
+            margin-bottom: 2rem;
+        }
+
+        .stats {
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-yes {
+            background-color: var(--primary);
+            color: white;
+            box-shadow: 0 4px 14px 0 rgba(99, 102, 241, 0.39);
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.05);
+        }
+
+        #evade-container {
+            position: fixed;
+            /* Fixed to viewport for better calculation */
+            transition: all 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 999;
+        }
+
+        #no-btn {
+            background-color: var(--danger);
+            color: white;
+            box-shadow: 0 4px 14px 0 rgba(239, 68, 68, 0.39);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Are you a robot?</h1>
+        <p>Please click "No" to prove your humanity.</p>
+        <div class="stats">Failures: <span id="count">0</span></div>
+
+        <button class="btn btn-yes" onclick="alert('Wait... so you ARE a robot?')">Yes</button>
+    </div>
+
+    <div id="evade-container">
+        <button id="no-btn" class="btn" onmouseover="teleport()">No</button>
+    </div>
+
+    <script>
+        let fails = 0;
+        let scale = 1;
+
+        function teleport() {
+            const container = document.getElementById("evade-container");
+            const countDisplay = document.getElementById("count");
+            const btn = document.getElementById("no-btn");
+
+            // 1. Update Stats
+            fails++;
+            countDisplay.innerText = fails;
+
+            // 2. Shrink the button slightly each time (Difficulty Spike!)
+            if (scale > 0.5) {
+                scale -= 0.05;
+                btn.style.transform = `scale(${scale})`;
+            }
+
+            // 3. Calculate Random Position (Padding of 100px from edges)
+            const padding = 100;
+            const maxX = window.innerWidth - padding;
+            const maxY = window.innerHeight - padding;
+
+            const randomX = Math.max(padding, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(padding, Math.floor(Math.random() * maxY));
+
+            container.style.left = `${randomX}px`;
+            container.style.top = `${randomY}px`;
+
+            // 4. Change color randomly for extra chaos
+            const hue = Math.floor(Math.random() * 360);
+            btn.style.backgroundColor = `hsl(${hue}, 70%, 50%)`;
+        }
+
+
+        window.onload = () => {
+            const container = document.getElementById("evade-container");
+            container.style.left = (window.innerWidth / 2 + 50) + "px";
+            container.style.top = (window.innerHeight / 2 + 40) + "px";
+        };
+    </script>
+</body>
+
+</html> -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Impossible Choice</title>
+    <style>
+        :root {
+            --primary: #6366f1;
+            --danger: #ef4444;
+            --bg: #0f172a;
+            --card-bg: #1e293b;
+            --text: #f8fafc;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            background: var(--card-bg);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 1;
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        p {
+            color: #94a3b8;
+            margin-bottom: 2rem;
+        }
+
+        .stats {
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-yes {
+            background-color: var(--primary);
+            color: white;
+            box-shadow: 0 4px 14px 0 rgba(99, 102, 241, 0.39);
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.05);
+        }
+
+        #evade-container {
+            position: fixed;
+            transition: all 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 999;
+        }
+
+        #no-btn {
+            background-color: var(--danger);
+            color: white;
+            box-shadow: 0 4px 14px 0 rgba(239, 68, 68, 0.39);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container" id="main-card">
+        <h1>Are you a robot?</h1>
+        <p id="instruction">Please click "No" to prove your humanity.</p>
+        <div class="stats">Failures: <span id="count">0</span></div>
+        <button class="btn btn-yes" onclick="alert('Wait... so you ARE a robot?')">Yes</button>
+    </div>
+
+    <div id="evade-container">
+        <button id="no-btn" class="btn" onmouseover="teleport()" onclick="victory()">No</button>
+    </div>
+
+    <script>
+        let fails = 0;
+        let scale = 1;
+
+        function teleport() {
+            const container = document.getElementById("evade-container");
+            const countDisplay = document.getElementById("count");
+            const btn = document.getElementById("no-btn");
+
+            fails++;
+            countDisplay.innerText = fails;
+
+            if (scale > 0.5) {
+                scale -= 0.05;
+                btn.style.transform = `scale(${scale})`;
+            }
+
+            const padding = 100;
+            const maxX = window.innerWidth - padding;
+            const maxY = window.innerHeight - padding;
+
+            const randomX = Math.max(padding, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(padding, Math.floor(Math.random() * maxY));
+
+            container.style.left = `${randomX}px`;
+            container.style.top = `${randomY}px`;
+
+            const hue = Math.floor(Math.random() * 360);
+            btn.style.backgroundColor = `hsl(${hue}, 70%, 50%)`;
+        }
+
+        function victory() {
+            const container = document.getElementById("evade-container");
+            const instruction = document.getElementById("instruction");
+            const card = document.getElementById("main-card");
+
+            container.style.display = "none";
+            card.style.borderColor = "#22c55e";
+            card.innerHTML = `
+                <h1 style="color: #22c55e;">Humanity Verified!</h1>
+                <p>It took you ${fails} attempts to catch the button.</p>
+                <button class="btn btn-yes" onclick="location.reload()">Try Again</button>
+            `;
+        }
+
+        window.onload = () => {
+            const container = document.getElementById("evade-container");
+            container.style.left = (window.innerWidth / 2 + 60) + "px";
+            container.style.top = (window.innerHeight / 2 + 65) + "px";
+        };
+    </script>
+</body>
+
+</html>
